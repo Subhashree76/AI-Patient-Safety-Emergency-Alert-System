@@ -1,0 +1,25 @@
+timestamp,bed_id,patient_id,pressure_left_kg,pressure_right_kg,patient_position,movement_level_0_1,heart_rate_bpm_simulated,spo2_percent_simulated,fall_risk_score_0_100,fall_risk_level,bed_exit_attempt,suspected_fall_event,event_label,alert_status,data_source
+24-10-2026 11:43,104,202,30.0,30.0,lying_center,0.2,80,97.0,20,low,0,0,normal,none,manual_entry
+24-10-2026 11:44,104,202,29.8,29.9,lying_right,0.19,78,97.4,21,low,1,1,repositioning,critical,manual_entry
+24-10-2026 11:54,BED-102,203,29.3,30.6,sitting_center,0.13,74,98.3,27,low,1,1,bed_exit,critical,manual_entry
+24-10-2026 12:09,BED-105,108,25.0,30.0,edge_of_bed,0.1,88,90.0,20,low,1,1,suspected_fall,critical,manual_entry
+24-10-2026 12:18,BED-106,206,30.0,30.0,lying_center,0.2,80,97.0,20,low,0,0,normal,none,manual_entry
+24-10-2026 12:30,BED-107,235,30.0,30.0,edge_of_bed,0.2,80,97.0,20,low,1,0,normal,warning,manual_entry
+24-10-2026 12:37,BED-105,203,30.0,30.0,lying_center,0.2,80,97.0,20,low,0,1,normal,critical,manual_entry
+24-10-2026 12:45,BED-108,209,30.0,30.0,edge_of_bed,0.2,80,97.0,20,low,0,1,repositioning,critical,manual_entry
+24-10-2026 12:59,BED-108,203,30.0,30.0,lying_center,0.2,80,97.0,20,low,1,1,normal,critical,manual_entry
+24-10-2026 13:05,BED-220,210,30.0,30.0,sitting_center,0.25,68,80.0,24,low,1,1,repositioning,critical,manual_entry
+24-10-2026 13:10,BED-211,212,35.0,30.0,sitting_center,0.19,80,97.0,21,low,1,1,attempting_exit,critical,manual_entry
+24-10-2026 13:10,BED-211,212,35.0,30.0,sitting_center,0.19,80,97.0,21,low,1,1,attempting_exit,critical,manual_entry
+24-10-2026 14:11,BED-215,205,30.0,30.0,lying_center,0.2,80,97.0,20,low,1,1,bed_exit,critical,manual_entry
+24-10-2026 14:15,230,225,30.3,30.3,lying_center,0.18,80,97.1,20,low,1,1,repositioning,critical,manual_entry
+24-10-2026 14:17,BED-221,216,30.0,30.0,lying_center,0.2,80,97.0,20,low,1,1,normal,critical,manual_entry
+24-10-2026 14:30,BED-201,200,28.3,30.0,lying_left,0.2,80,97.0,20,low,0,1,normal,critical,manual_entry
+24-10-2026 14:39,BED-202,208,30.0,30.0,lying_center,0.2,80,97.0,28,low,1,1,repositioning,critical,manual_entry
+24-10-2026 15:09,BED-216,201,30.0,30.0,lying_center,0.2,80,97.0,20,low,1,1,attempting_exit,critical,manual_entry
+25-10-2026 12:46,104,220,30.0,30.0,lying_center,0.2,80,97.0,20,low,1,1,repositioning,critical,manual_entry
+25-10-2026 12:59,BED- 102,200,30.3,30.0,lying_center,0.2,86,96.7,30,medium,1,1,bed_exit,critical,manual_entry
+25-10-2026 12:59,BED- 102,200,30.3,30.0,lying_center,0.2,86,96.7,30,medium,1,1,bed_exit,critical,manual_entry
+25-10-2026 12:59,BED- 102,200,30.3,30.0,lying_center,0.2,86,96.7,30,medium,1,1,bed_exit,critical,manual_entry
+18-11-2026 20:56,BED-223,256,35.0,30.0,lying_right,0.2,86,89.0,28,low,1,1,attempting_exit,critical,manual_entry
+23-11-2026 10:06,254,562,30.0,30.0,lying_left,0.2,80,97.0,20,low,1,0,attempting_exit,warning,manual_entry

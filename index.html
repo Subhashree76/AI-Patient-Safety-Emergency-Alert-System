@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Hospital Bed | Monitoring Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">✚</span><div><strong>Smart Bed</strong><small>Patient Safety System</small></div></div>
+    <nav>
+      <a class="nav-item active" href="#dashboard">▦ <span>Dashboard</span></a>
+      <a class="nav-item" href="#patients">♙ <span>Patients & Beds</span></a>
+      <a class="nav-item" href="#alerts">♧ <span>Alerts</span><b class="nav-count">{{ dashboard.emergencies + dashboard.warnings }}</b></a>
+      <a class="nav-item" href="#reports">▤ <span>Reports</span></a>
+    </nav>
+    <div class="sidebar-bottom"><span class="pulse"></span><div><strong>Monitoring active</strong><small>Dataset-powered demo</small></div></div>
+  </aside>
+
+  <main class="main" id="dashboard">
+    <header class="topbar">
+      <div><div class="eyebrow">HOSPITAL MONITORING</div><h1>Smart Hospital Bed Dashboard</h1><p>AI-based fall prediction & intelligent emergency alerts</p></div>
+      <div class="top-actions"><span class="demo-label">DEMO DATA</span><div class="avatar">DR</div><div><strong>Care Team</strong><small>Monitoring view</small></div></div>
+    </header>
+
+    {% if dashboard.error %}
+      <div class="notice danger">{{ dashboard.error }}</div>
+    {% endif %}
+    <div class="demo-warning">Demo only: the CSV contains simulated readings. This dashboard is not a medical device and does not send real alerts.</div>
+
+    <section class="stats-grid">
+      <article class="stat-card blue"><div class="stat-top"><span>Total Beds</span><span class="stat-icon">▰</span></div><strong>{{ dashboard.total_beds }}</strong><small>Unique beds in dataset</small></article>
+      <article class="stat-card green"><div class="stat-top"><span>Beds Listed</span><span class="stat-icon">♙</span></div><strong>{{ dashboard.total_patients }}</strong><small>Latest record per bed</small></article>
+      <article class="stat-card amber"><div class="stat-top"><span>Warnings</span><span class="stat-icon">⚠</span></div><strong>{{ dashboard.warnings }}</strong><small>Review patient status</small></article>
+      <article class="stat-card red"><div class="stat-top"><span>Emergency Flags</span><span class="stat-icon">!</span></div><strong>{{ dashboard.emergencies }}</strong><small>Check promptly in this demo</small></article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel patient-panel">
+        <div class="panel-heading"><div><span class="section-icon">♙</span><div><h2>Bed & Patient Overview</h2><p>Highest-priority bed from the dataset</p></div></div><span class="live-pill"><span class="pulse"></span> Dataset loaded</span></div>
+        {% set featured = dashboard.patients[0] if dashboard.patients else none %}
+        {% if featured %}
+        <div class="featured-layout">
+          <div class="patient-summary">
+            <div class="patient-avatar">♙</div><h3>{{ featured.bed_id }}</h3><p class="muted">Latest available record</p>
+            <div class="risk-box {{ featured.alert|lower }}"><small>Fall-risk score</small><strong>{{ featured.risk }}<span>/100</span></strong><span class="status-chip {{ featured.alert|lower }}">{{ featured.alert }}</span></div>
+            <p class="position-line"><span>Patient position</span><strong>{{ featured.position }}</strong></p>
+          </div>
+          <div class="vitals-grid">
+            <div class="vital"><span class="vital-icon">♡</span><small>Heart Rate</small><strong>{{ featured.heart_rate }} <em>BPM</em></strong><span class="mini-status">Dataset value</span></div>
+            <div class="vital"><span class="vital-icon">◉</span><small>SpO₂</small><strong>{{ featured.spo2 }}<em>%</em></strong><span class="mini-status">Dataset value</span></div>
+            <div class="vital"><span class="vital-icon">▰</span><small>Left Pressure</small><strong>{{ featured.pressure_left }} <em>kg</em></strong><span class="mini-status">Load reading</span></div>
+            <div class="vital"><span class="vital-icon">▰</span><small>Right Pressure</small><strong>{{ featured.pressure_right }} <em>kg</em></strong><span class="mini-status">Load reading</span></div>
+            <div class="vital"><span class="vital-icon">⌁</span><small>Movement Level</small><strong>{{ featured.movement }}</strong><span class="mini-status">Scale 0–1</span></div>
+            <div class="vital"><span class="vital-icon">↗</span><small>Bed Exit Attempt</small><strong>{{ "Yes" if featured.exit_attempt else "No" }}</strong><span class="mini-status">Recorded flag</span></div>
+          </div>
+        </div>
+        {% else %}<p>No patient records available.</p>{% endif %}
+      </article>
+
+      <article class="panel alerts-panel" id="alerts">
+        <div class="panel-heading"><div><span class="section-icon red-icon">♧</span><div><h2>Recent Alerts</h2><p>Based on current dataset records</p></div></div><span class="count-badge">{{ dashboard.alerts|length }}</span></div>
+        {% if dashboard.alerts %}
+          <div class="alert-list">
+          {% for alert in dashboard.alerts %}
+            <div class="alert-item {{ alert.alert|lower }}">
+              <div class="alert-symbol">{% if alert.alert == 'Emergency' %}⚠{% else %}⌁{% endif %}</div>
+              <div class="alert-copy"><div class="alert-title">{{ alert.alert }} · {{ alert.bed_id }}</div><p>{{ alert.event }}. Position: {{ alert.position }}.</p><small>Risk score: {{ alert.risk }}/100 · {{ alert.timestamp }}</small></div>
+            </div>
+          {% endfor %}
+          </div>
+        {% else %}<div class="empty-state">No warning or emergency flags in the latest bed records.</div>{% endif %}
+      </article>
+    </section>
+
+
+    <section class="panel manual-panel" id="manual-entry">
+      <div class="panel-heading"><div><span class="section-icon">＋</span><div><h2>Enter Patient Data Manually</h2><p>Submit a new record to add it to the dashboard</p></div></div><span class="demo-label">MANUAL ENTRY</span></div>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}{% for category, message in messages %}<div class="flash-message {{ category }}">{{ message }}</div>{% endfor %}{% endif %}
+      {% endwith %}
+      <form action="{{ url_for('add_patient') }}" method="post" class="manual-form">
+        <div class="form-section-title">Patient & Bed Information</div>
+        <label>Bed ID *<input name="bed_id" placeholder="e.g. BED-201" required maxlength="30"></label>
+        <label>Patient ID *<input name="patient_id" placeholder="e.g. P201" required maxlength="30"></label>
+        <label>Patient Position<select name="patient_position"><option value="lying_center">Lying Center</option><option value="lying_left">Lying Left</option><option value="lying_right">Lying Right</option><option value="sitting_center">Sitting Center</option><option value="edge_of_bed">Edge of Bed</option><option value="bed_exit">Bed Exit</option></select></label>
+
+        <div class="form-section-title">Sensor Readings</div>
+        <label>Heart Rate (BPM)<input type="number" name="heart_rate_bpm_simulated" min="0" max="250" value="80" required></label>
+        <label>SpO₂ (%)<input type="number" name="spo2_percent_simulated" min="0" max="100" step="0.1" value="97" required></label>
+        <label>Left Pressure (kg)<input type="number" name="pressure_left_kg" min="0" step="0.1" value="30" required></label>
+        <label>Right Pressure (kg)<input type="number" name="pressure_right_kg" min="0" step="0.1" value="30" required></label>
+        <label>Movement Level (0–1)<input type="number" name="movement_level_0_1" min="0" max="1" step="0.01" value="0.2" required></label>
+
+        <div class="form-section-title">Fall Risk & Event</div>
+        <label>Fall Risk Score (0–100)<input type="number" name="fall_risk_score_0_100" min="0" max="100" value="20" required></label>
+        <label>Bed Exit Attempt<select name="bed_exit_attempt"><option value="0">No (0)</option><option value="1">Yes (1)</option></select></label>
+        <label>Suspected Fall Event<select name="suspected_fall_event"><option value="0">No (0)</option><option value="1">Yes (1)</option></select></label>
+        <label>Event Label<select name="event_label"><option value="normal">Normal</option><option value="repositioning">Repositioning</option><option value="attempting_exit">Attempting Exit</option><option value="bed_exit">Bed Exit</option><option value="suspected_fall">Suspected Fall</option></select></label>
+        <div class="form-actions"><button type="reset" class="reset-btn">Reset Form</button><button type="submit" class="submit-btn">Save Patient Record</button></div>
+      </form>
+      <p class="form-help">Records are saved in <code>manual_entries.csv</code>. Your original dataset is not changed. Entered values are for project testing only, not real clinical decisions.</p>
+    </section>
+
+    <section class="panel table-panel" id="patients">
+      <div class="panel-heading"><div><span class="section-icon">▤</span><div><h2>Live Bed Status</h2><p>Latest record for each bed in the CSV file</p></div></div><input id="searchInput" class="search" type="search" placeholder="Search bed or status…"></div>
+      <div class="table-wrap"><table id="bedsTable"><thead><tr><th>Bed ID</th><th>Heart Rate</th><th>SpO₂</th><th>Fall Risk</th><th>Position</th><th>Event</th><th>Alert Status</th><th>Details</th></tr></thead><tbody>
+      {% for p in dashboard.patients %}
+        <tr data-search="{{ (p.bed_id ~ ' ' ~ p.alert ~ ' ' ~ p.position ~ ' ' ~ p.event)|lower }}">
+          <td><strong>{{ p.bed_id }}</strong></td><td>{{ p.heart_rate }} BPM</td><td>{{ p.spo2 }}%</td>
+          <td><div class="risk-cell"><span>{{ p.risk }}/100</span><div class="risk-track"><i style="width: {{ [p.risk, 100]|min }}%"></i></div></div></td>
+          <td>{{ p.position }}</td><td>{{ p.event }}</td><td><span class="status-chip {{ p.alert|lower }}">{{ p.alert }}</span></td>
+          <td><button class="view-btn" data-bed="{{ p.bed_id }}">View</button></td>
+        </tr>
+      {% endfor %}
+      </tbody></table></div>
+      <div id="noResults" class="empty-state hidden">No beds match your search.</div>
+    </section>
+
+    <section class="charts-grid" id="reports">
+      <article class="panel chart-panel"><div class="panel-heading"><div><span class="section-icon">♡</span><div><h2>Heart Rate Trend</h2><p>Latest records for the featured bed</p></div></div></div><div class="chart-holder"><canvas id="heartChart"></canvas></div></article>
+      <article class="panel chart-panel"><div class="panel-heading"><div><span class="section-icon">◉</span><div><h2>Fall Risk Distribution</h2><p>Latest record per bed</p></div></div></div><div class="chart-holder"><canvas id="riskChart"></canvas></div></article>
+      <article class="panel chart-panel"><div class="panel-heading"><div><span class="section-icon">⚑</span><div><h2>Alert Status</h2><p>Latest record per bed</p></div></div></div><div class="chart-holder"><canvas id="alertChart"></canvas></div></article>
+    </section>
+    <footer>Smart Hospital Bed · Student project prototype · Refresh the page after updating the CSV.</footer>
+  </main>
+</div>
+
+<div class="modal-backdrop hidden" id="patientModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div class="eyebrow">BED DETAILS</div><h2 id="modalTitle">Patient details</h2><div id="modalContent"></div><p class="modal-note">Dataset/simulation information only. Confirm all alerts using approved clinical procedures.</p></div>
+</div>
+
+<script>
+const trendData = {{ dashboard.trend|tojson }};
+const riskData = {{ dashboard.risk_distribution|tojson }};
+const alertData = {{ dashboard.alert_counts|tojson }};
+const chartOptions = {responsive:true, maintainAspectRatio:false, plugins:{legend:{labels:{usePointStyle:true,boxWidth:8,color:'#536782'}}}, scales:{x:{grid:{display:false},ticks:{color:'#71819a'}},y:{beginAtZero:true,ticks:{color:'#71819a'},grid:{color:'#edf1f7'}}}};
+if (window.Chart) {
+  new Chart(document.getElementById('heartChart'), {type:'line',data:{labels:trendData.map(x=>x.label),datasets:[{label:'Heart rate (BPM)',data:trendData.map(x=>x.heart_rate),borderColor:'#2476df',backgroundColor:'rgba(36,118,223,.12)',fill:true,tension:.35,pointRadius:2}]},options:chartOptions});
+  new Chart(document.getElementById('riskChart'), {type:'doughnut',data:{labels:Object.keys(riskData),datasets:[{data:Object.values(riskData),backgroundColor:['#20a56b','#f5b52e','#f47735','#e84d5b'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{usePointStyle:true,boxWidth:8,padding:14}}}}});
+  new Chart(document.getElementById('alertChart'), {type:'bar',data:{labels:Object.keys(alertData),datasets:[{label:'Beds',data:Object.values(alertData),backgroundColor:['#20a56b','#f5b52e','#e84d5b'],borderRadius:6}]},options:chartOptions});
+}
+const searchInput = document.getElementById('searchInput');
+searchInput.addEventListener('input', () => {
+  const query = searchInput.value.toLowerCase().trim();
+  let visible = 0;
+  document.querySelectorAll('#bedsTable tbody tr').forEach(row => {
+    const show = row.dataset.search.includes(query);
+    row.classList.toggle('hidden', !show);
+    if (show) visible++;
+  });
+  document.getElementById('noResults').classList.toggle('hidden', visible !== 0);
+});
+const modal = document.getElementById('patientModal');
+document.querySelectorAll('.view-btn').forEach(button => button.addEventListener('click', async () => {
+  const bed = button.dataset.bed;
+  document.getElementById('modalTitle').textContent = bed;
+  document.getElementById('modalContent').innerHTML = '<p>Loading bed details…</p>';
+  modal.classList.remove('hidden');
+  try {
+    const response = await fetch('/api/patient/' + encodeURIComponent(bed));
+    const p = await response.json();
+    if (!response.ok) throw new Error(p.error || 'Unable to load');
+    const fields = [['Alert',p.alert],['Fall risk',p.risk + '/100'],['Risk level',p.risk_level],['Position',p.position],['Heart rate',p.heart_rate+' BPM'],['SpO₂',p.spo2+'%'],['Left pressure',p.pressure_left+' kg'],['Right pressure',p.pressure_right+' kg'],['Movement',p.movement],['Bed-exit attempt',p.exit_attempt ? 'Yes' : 'No'],['Suspected fall',p.suspected_fall ? 'Yes' : 'No'],['Event',p.event],['Timestamp',p.timestamp]];
+    const list = document.createElement('div'); list.className = 'detail-grid';
+    fields.forEach(([label,value]) => { const item=document.createElement('div'); item.className='detail-item'; const l=document.createElement('small'); l.textContent=label; const v=document.createElement('strong'); v.textContent=value; item.append(l,v); list.append(item); });
+    const content=document.getElementById('modalContent'); content.replaceChildren(list);
+  } catch (e) { document.getElementById('modalContent').textContent = e.message; }
+}));
+document.getElementById('modalClose').addEventListener('click',()=>modal.classList.add('hidden'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.add('hidden')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.add('hidden')});
+</script>
+</body>
+</html>

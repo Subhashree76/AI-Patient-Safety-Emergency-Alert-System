@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Hospital Bed | Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #d9efff, #f3f9ff, #c8e6ff);
+            overflow-x: hidden;
+        }
+
+        .background-icon {
+            position: fixed;
+            color: rgba(0, 115, 200, 0.08);
+            font-size: 150px;
+            z-index: -1;
+        }
+
+        .icon-one {
+            top: 30px;
+            right: 60px;
+        }
+
+        .icon-two {
+            bottom: 20px;
+            right: 40px;
+            font-size: 200px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 650px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 70, 130, 0.16);
+            overflow: hidden;
+        }
+
+        /* Left side */
+
+        .left-panel {
+            padding: 55px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-right: 1px solid #dbeafe;
+        }
+
+        .hospital-icon {
+            font-size: 100px;
+            margin-bottom: 20px;
+        }
+
+        .left-panel h1 {
+            color: #0875c9;
+            font-size: 34px;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .left-panel .description {
+            color: #163d70;
+            font-size: 19px;
+            line-height: 1.7;
+        }
+
+        .divider {
+            width: 75px;
+            height: 4px;
+            background: #55b7f2;
+            border-radius: 5px;
+            margin: 35px 0;
+        }
+
+        .tagline {
+            color: #58789e;
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        /* Right side */
+
+        .right-panel {
+            padding: 65px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right-panel h2 {
+            color: #123f70;
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #647f9d;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+
+        .message {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            color: #25496e;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 9px;
+        }
+
+        .input-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid #d0e0f1;
+            border-radius: 10px;
+            background: white;
+            padding: 0 15px;
+            transition: 0.3s;
+        }
+
+        .input-box:focus-within {
+            border-color: #1686d9;
+            box-shadow: 0 0 0 3px rgba(22, 134, 217, 0.12);
+        }
+
+        .input-icon {
+            color: #1266a5;
+            font-size: 22px;
+            margin-right: 12px;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 17px 0;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            color: #193d60;
+            background: transparent;
+        }
+
+        .input-box input::placeholder {
+            color: #91a7be;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 18px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #0878c9, #0864b8);
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-button:hover {
+            background: linear-gradient(90deg, #0664a8, #064e96);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(0, 100, 190, 0.2);
+        }
+
+        .secure-login {
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 1px solid #e0eaf5;
+            text-align: center;
+            color: #7189a3;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* Mobile screen */
+
+        @media (max-width: 750px) {
+            body {
+                padding: 15px;
+            }
+
+            .login-card {
+                max-width: 450px;
+                grid-template-columns: 1fr;
+            }
+
+            .left-panel {
+                padding: 35px 20px;
+                border-right: none;
+                border-bottom: 1px solid #dbeafe;
+            }
+
+            .hospital-icon {
+                font-size: 65px;
+            }
+
+            .left-panel h1 {
+                font-size: 27px;
+            }
+
+            .left-panel .description {
+                font-size: 16px;
+            }
+
+            .divider {
+                margin: 20px 0;
+            }
+
+            .right-panel {
+                padding: 35px 25px;
+            }
+
+            .right-panel h2 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background-icon icon-one">♡</div>
+    <div class="background-icon icon-two">✚</div>
+
+    <div class="login-card">
+
+        <!-- LEFT PANEL -->
+
+        <div class="left-panel">
+
+            <div class="hospital-icon">🏥</div>
+
+            <h1>Smart Hospital Bed</h1>
+
+            <p class="description">
+                AI-Based Fall Prediction &amp;<br>
+                Intelligent Emergency Alert System
+            </p>
+
+            <div class="divider"></div>
+
+            <p class="tagline">
+                Better Monitoring &nbsp; | &nbsp; Safer Patients<br>
+                Smarter Healthcare
+            </p>
+
+        </div>
+
+        <!-- RIGHT PANEL -->
+
+        <div class="right-panel">
+
+            <h2>Login</h2>
+
+            <p class="subtitle">
+                Please enter your credentials to continue
+            </p>
+
+            {% if error %}
+                <div class="message">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('login') }}">
+
+                <div class="form-group">
+
+                    <label for="username">Username</label>
+
+                    <div class="input-box">
+                        <span class="input-icon">♙</span>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <div class="input-box">
+                        <span class="input-icon">🔒</span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <button type="submit" class="login-button">
+                    Login to Dashboard &nbsp; →
+                </button>
+
+            </form>
+
+            <div class="secure-login">
+                🛡 Secure Login &nbsp; | &nbsp; Authorized Access Only
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
