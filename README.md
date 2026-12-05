@@ -1,4 +1,3 @@
-# AI-Patient-Safety-Emergency-Alert-System
 # 🏥 AI-Based Smart Hospital Bed with Early Fall Prediction and Intelligent Emergency Alert System
 
 <p align="center">
